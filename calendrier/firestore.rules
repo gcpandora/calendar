@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Les 24 cases du calendrier : lecture et écriture ouvertes (pas besoin de sécurité forte)
+    match /cases/{jour} {
+      allow read, write: if true;
+    }
+  }
+}
